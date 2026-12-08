@@ -23,7 +23,7 @@ nnlib/
 ├── include/nnlib/          # Header-only library
 │   ├── nnlib.h             # Umbrella header (includes everything below)
 │   ├── matrix.h            # Matrix class and operations
-│   ├── init.h              # He / Xavier weight initialization
+│   ├── init.h              # He / Xavier / Glorot Normal weight initialization
 │   ├── layer.h             # Dense layer, activations
 │   ├── loss.h              # MSE, softmax, cross-entropy
 │   ├── optimizer.h         # SGD, Momentum, Adam
