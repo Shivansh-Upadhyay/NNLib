@@ -1,6 +1,7 @@
 #pragma once
 #include <cmath>
 #include <random>
+#include <stdexcept>
 #include "init.h"
 #include "matrix.h"
 
@@ -10,6 +11,13 @@ enum class Act
     ReLU,
     Sigmoid,
     Tanh
+};
+
+enum class Init
+{
+    He,
+    Xavier,
+    GlorotNormal
 };
 
 // activation applied to one number
@@ -51,15 +59,39 @@ public:
     Matrix input, z; // saved by forward, used by backward
     Matrix dW, db;   // gradients filled by backward
 
-    Dense(int in, int out, Act act, int seed = 42)
-        : W(in, out), b(1, out), act(act), input(0, 0), z(0, 0), dW(in, out), db(1, out)
+    // Existing constructor: preserve automatic initialization behavior.
+Dense(int in, int out, Act act, int seed = 42)
+    : Dense(in, out, act,
+            act == Act::ReLU ? Init::He : Init::Xavier,
+            seed)
+{
+}
+
+// New constructor: allow explicit initialization selection.
+Dense(int in, int out, Act act, Init init, int seed = 42)
+    : W(in, out), b(1, out), act(act),
+      input(0, 0), z(0, 0), dW(in, out), db(1, out)
+{
+    std::mt19937 gen(seed);
+
+    switch (init)
     {
-        std::mt19937 gen(seed); // same seed = same weights every run
-        if (act == Act::ReLU)
-            he_init(W, gen); // ReLU -> He
-        else
-            xavier_init(W, gen); // everything else -> Xavier. b stays 0
+        case Init::He:
+            he_init(W, gen);
+            break;
+
+        case Init::Xavier:
+            xavier_init(W, gen);
+            break;
+
+        case Init::GlorotNormal:
+            glorot_normal_init(W, gen);
+            break;
+
+        default:
+            throw std::invalid_argument("Unknown initialization method");
     }
+}
 
     Matrix forward(Matrix &x)
     {

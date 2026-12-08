@@ -17,10 +17,17 @@ public:
     Network(int seed = 1) : seed(seed) {}
 
     // add a layer to the end; each layer gets a different seed so weights differ
-    void add(int in, int out, Act act)
-    {
-        layers.push_back(Dense(in, out, act, seed + (int)layers.size()));
-    }
+    // Existing API: automatic initialization based on activation.
+void add(int in, int out, Act act)
+{
+    layers.push_back(Dense(in, out, act, seed + (int)layers.size()));
+}
+
+// New API: explicitly select the initialization method.
+void add(int in, int out, Act act, Init init)
+{
+    layers.push_back(Dense(in, out, act, init, seed + (int)layers.size()));
+}
 
     Matrix forward(Matrix &x)
     {

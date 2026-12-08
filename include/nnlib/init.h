@@ -17,3 +17,14 @@ inline void xavier_init(Matrix& W, std::mt19937& gen) {
     std::uniform_real_distribution<float> dist(-limit, limit);
     for (float& w : W.data) w = dist(gen);
 }
+
+// Glorot normal init: Gaussian distribution with mean 0
+// and standard deviation sqrt(2 / (fan_in + fan_out)).
+inline void glorot_normal_init(Matrix& W, std::mt19937& gen) {
+    float stddev = std::sqrt(2.0f / (W.rows + W.cols));
+    std::normal_distribution<float> dist(0.0f, stddev);
+
+    for (float& w : W.data) {
+        w = dist(gen);
+    }
+}

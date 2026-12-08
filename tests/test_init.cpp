@@ -10,8 +10,23 @@ void stats(Matrix& m, const char* name, float expect_sd) {
 }
 int main() {
     std::mt19937 gen(1);
-    Matrix a(200, 100), b(200, 100);
-    he_init(a, gen);     stats(a, "He    ", std::sqrt(2.0 / 200));
-    xavier_init(b, gen); stats(b, "Xavier", std::sqrt(2.0 / 300));
+
+    Matrix a(200, 100), b(200, 100), c(200, 100);
+
+    he_init(a, gen);
+    stats(a, "He    ", std::sqrt(2.0 / 200));
+
+    xavier_init(b, gen);
+    stats(b, "Xavier", std::sqrt(2.0 / 300));
+
+    glorot_normal_init(c, gen);
+    stats(c, "Glorot", std::sqrt(2.0 / 300));
+
     std::cout << "Xavier limit: " << std::sqrt(6.0 / 300) << "\n";
+
+        // Verify that Network can explicitly select Gaussian Glorot initialization.
+    Network network(1);
+    network.add(200, 100, Act::ReLU, Init::GlorotNormal);
+
+    stats(network.layers[0].W, "Network Glorot", std::sqrt(2.0 / 300));
 }
