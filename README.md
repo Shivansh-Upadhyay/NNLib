@@ -8,7 +8,7 @@ It is a learning project: build an MLP (multi-layer perceptron) by hand, underst
 - `Matrix` with add, sub, multiply, transpose, matmul (cache-blocked)
 - Dense layers with forward and backward pass
 - Activations: ReLU, sigmoid, tanh, none
-- Initialization: He and Xavier
+- Initialization: He, Xavier and Glorot Normal
 - Losses: MSE, softmax + cross-entropy
 - Optimizers: SGD, Momentum, Adam
 - `Network` class (a stack of layers), with binary save and load of weights
